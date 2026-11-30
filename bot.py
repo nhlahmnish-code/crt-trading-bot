@@ -159,12 +159,7 @@ schedule.every().hour.at(":16", sa_tz).do(scan_market)
 schedule.every().hour.at(":31", sa_tz).do(scan_market)
 schedule.every().hour.at(":46", sa_tz).do(scan_market)
 
+# --- RUN ONCE WHEN GITHUB ACTIONS TRIGGERS IT ---
 if __name__ == "__main__":
-    print(f"2TF CRT Bot Started. Current SAST: {get_sa_time().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("Scanning 2H Bias -> 15m Setup every 15 minutes.")
-    
-    scan_market() # Run once on startup to catch immediate setups
-    
-    while True:
-        schedule.run_pending()
-        time.sleep(1)
+    print(f"CRT Bot Triggered at: {get_sa_time().strftime('%Y-%m-%d %H:%M:%S')}")
+    scan_market()
